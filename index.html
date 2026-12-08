@@ -4,855 +4,668 @@
 <head>
   <base target="_top">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nukkad Green | Camp Management</title>
-
+  <title>Nukkad Green - DFS Camp Portal</title>
   <style>
     :root {
-      --green: #006633;
-      --green2: #00994d;
-      --light: #eaf5ee;
-      --bg: #f4f7f5;
-      --border: #dce6df;
+      --green:#006633;
+      --green2:#008545;
+      --light:#eaf6ee;
+      --border:#d8e4dc;
+      --text:#20352a;
+      --muted:#64756b;
+      --white:#fff;
+      --danger:#b42318;
     }
-
-    * { box-sizing: border-box; }
-
+    * { box-sizing:border-box; }
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: #24352b;
+      margin:0;
+      background:#f3f7f4;
+      color:var(--text);
+      font-family:Arial, sans-serif;
     }
-
     header {
-      background: linear-gradient(120deg, #004d26, #00994d);
-      color: white;
-      padding: 20px 16px;
+      background:linear-gradient(120deg,#004d26,#008545);
+      color:white;
+      padding:18px 20px;
     }
-
-    .header-inner, .container {
-      max-width: 1150px;
-      margin: auto;
+    header h1 { margin:0 0 5px; font-size:23px; }
+    header p { margin:0; font-size:13px; opacity:.9; }
+    .container { max-width:1200px; margin:auto; padding:16px; }
+    nav {
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin-bottom:16px;
     }
-
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+    nav button {
+      border:1px solid var(--border);
+      background:white;
+      color:var(--green);
+      padding:11px 16px;
+      border-radius:8px;
+      font-weight:700;
+      cursor:pointer;
     }
-
-    header h1 { margin: 0; font-size: 25px; }
-    header p { margin: 6px 0 0; font-size: 13px; }
-    .header-tag { border: 1px solid white; padding: 8px 12px; border-radius: 20px; font-size: 12px; }
-
-    .container { padding: 20px 14px; }
-
-    .nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-
-    button {
-      cursor: pointer;
-      font-size: 14px;
+    nav button.active, .primary {
+      background:var(--green);
+      color:white;
+      border-color:var(--green);
     }
-
-    .nav button {
-      border: 1px solid var(--border);
-      background: white;
-      color: var(--green);
-      border-radius: 8px;
-      padding: 11px 16px;
-      font-weight: bold;
-    }
-
-    .nav button.active, .primary {
-      background: var(--green);
-      color: white;
-      border-color: var(--green);
-    }
-
     .panel {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 3px 12px rgba(0,0,0,.035);
+      background:white;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:18px;
+      margin-bottom:16px;
+      box-shadow:0 2px 8px #153b2410;
     }
-
     .panel h2 {
-      color: var(--green);
-      font-size: 19px;
-      margin: 0 0 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      margin:0 0 16px;
+      color:var(--green);
+      font-size:19px;
     }
-
     .section-title {
-      color: var(--green);
-      font-size: 15px;
-      font-weight: bold;
-      margin: 24px 0 14px;
-      padding: 10px 12px;
-      background: var(--light);
-      border-left: 4px solid var(--green);
-      border-radius: 4px;
+      background:var(--light);
+      color:var(--green);
+      font-weight:700;
+      padding:10px 12px;
+      border-radius:7px;
+      margin:18px 0 12px;
     }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:13px;
     }
-
-    .field { min-width: 0; }
-
+    .field { min-width:0; }
     label {
-      display: block;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 6px;
+      display:block;
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:6px;
     }
-
-    .required { color: #d62828; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 10px;
-      border: 1px solid #cbd8cf;
-      border-radius: 7px;
-      background: white;
-      color: #26382d;
-      font-size: 14px;
+    input,select,textarea {
+      width:100%;
+      min-height:41px;
+      padding:9px 10px;
+      border:1px solid #cbd8cf;
+      border-radius:7px;
+      background:white;
+      color:var(--text);
+      font:14px Arial,sans-serif;
     }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--green2);
-      outline: none;
-      box-shadow: 0 0 0 2px rgba(0,153,77,.1);
+    input[readonly] { background:#f0f4f1; }
+    textarea { min-height:75px; resize:vertical; }
+    .hint { font-size:11px; color:var(--muted); margin-top:4px; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+    button {
+      cursor:pointer;
+      border-radius:7px;
+      padding:11px 16px;
+      font-weight:700;
+      border:1px solid var(--border);
     }
-
-    input[readonly] { background: #f0f4f1; }
-    textarea { resize: vertical; min-height: 80px; }
-    .full { grid-column: 1 / -1; }
-
-    .hint { font-size: 12px; color: #64756a; margin-top: 6px; }
-
-    .photo-box {
-      border: 2px dashed #9bbda7;
-      background: #f8fcf9;
-      border-radius: 10px;
-      padding: 16px;
-    }
-
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 10px;
-      margin-top: 15px;
-    }
-
-    .photo-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .photo-item img {
-      width: 100%;
-      height: 100px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-item button {
-      width: 100%;
-      border: 0;
-      background: #b42318;
-      color: white;
-      padding: 7px;
-    }
-
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
-
-    .btn {
-      border: 0;
-      border-radius: 7px;
-      padding: 12px 20px;
-      font-weight: bold;
-    }
-
-    .secondary { background: #edf2ee; color: var(--green); }
-    .btn:disabled { opacity: .6; cursor: wait; }
-
+    .secondary { background:#f1f5f2; color:var(--green); }
+    .danger { background:#fff0ef; color:var(--danger); }
     .status {
-      display: none;
-      padding: 12px;
-      border-radius: 7px;
-      margin: 12px 0;
-      font-size: 13px;
-      overflow-wrap: anywhere;
+      padding:10px 12px;
+      border-radius:7px;
+      margin:12px 0;
+      display:none;
+      font-size:13px;
     }
-
-    .success { display: block; background: #e4f5e9; color: #075c2b; }
-    .error { display: block; background: #fdeaea; color: #9b1c1c; }
-    .info { display: block; background: #e8f3fb; color: #174a72; }
-
+    .status.ok { display:block; background:#e7f6ec; color:#075c2b; }
+    .status.error { display:block; background:#fff0ef; color:#9d2118; }
+    .status.info { display:block; background:#eef5ff; color:#164a82; }
+    .date-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .photo-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
+      gap:10px; margin-top:12px;
+    }
+    .photo-item {
+      border:1px solid var(--border); border-radius:8px;
+      padding:7px; background:#fafcfb;
+    }
+    .photo-item img {
+      width:100%; height:90px; object-fit:cover; border-radius:5px;
+    }
+    .photo-item button { width:100%; margin-top:6px; padding:6px; }
     .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;
     }
-
-    .stat {
-      background: var(--light);
-      border: 1px solid #d5e8da;
-      border-radius: 9px;
-      padding: 16px;
+    .metric {
+      background:white; border:1px solid var(--border);
+      padding:17px; border-radius:10px;
     }
-
-    .stat small { color: #50685a; }
-    .stat strong { display: block; font-size: 25px; color: var(--green); margin-top: 8px; }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; }
-    th, td { padding: 10px; border: 1px solid var(--border); text-align: left; }
-    th { background: var(--light); color: var(--green); }
-
-    .hidden { display: none !important; }
-
+    .metric strong { display:block; color:var(--green); font-size:26px; }
+    .metric span { color:var(--muted); font-size:12px; }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; min-width:850px; }
+    th,td { padding:10px; border-bottom:1px solid var(--border); text-align:left; }
+    th { background:var(--light); color:var(--green); position:sticky; top:0; }
+    .loading { color:var(--muted); font-size:13px; }
     footer {
-      text-align: center;
-      background: #064d2b;
-      color: white;
-      padding: 17px 10px;
-      font-size: 12px;
-      margin-top: 30px;
+      text-align:center; color:var(--muted); font-size:12px;
+      padding:20px;
     }
-
-    @media(max-width: 750px) {
-      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .header-inner { align-items: flex-start; flex-direction: column; }
-      .panel { padding: 14px; }
+    .hidden { display:none !important; }
+    @media(max-width:800px) {
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
-
-    @media(max-width: 480px) {
-      .form-grid, .cards { grid-template-columns: 1fr; }
-      .full { grid-column: auto; }
-      header h1 { font-size: 22px; }
-      .nav button { flex: 1; padding: 10px 7px; }
+    @media(max-width:520px) {
+      .container { padding:10px; }
+      .panel { padding:13px; }
+      .grid,.date-list { grid-template-columns:1fr; }
+      header h1 { font-size:20px; }
+      nav button { flex:1; }
     }
   </style>
 </head>
 
 <body>
-
 <header>
-  <div class="header-inner">
-    <div>
-      <h1>🌱 Nukkad Green</h1>
-      <p>DFS Saturation Camp Management Portal</p>
-    </div>
-    <div class="header-tag">RO Jabalpur</div>
-  </div>
+  <h1>NUKKAD GREEN</h1>
+  <p>DFS Saturation Camp Management Portal | Regional Office Jabalpur</p>
 </header>
 
 <div class="container">
+  <nav>
+    <button id="navAdd" class="active" onclick="showPage('add')">Add Camp Details</button>
+    <button id="navView" onclick="showPage('view')">View Camp Details</button>
+    <button id="navDash" onclick="showPage('dashboard')">Dashboard</button>
+  </nav>
 
-  <div class="nav">
-    <button class="active" onclick="showPage('addPage',this)">➕ Add Camp</button>
-    <button onclick="showPage('viewPage',this)">📋 View Camps</button>
-    <button onclick="showPage('dashboardPage',this)">📊 Dashboard</button>
+  <div id="loadingMaster" class="status info">
+    Loading branch and location master data. Please wait...
   </div>
-
-  <div id="status" class="status"></div>
+  <div id="masterError" class="status error"></div>
 
   <!-- ADD CAMP -->
-  <section id="addPage">
+  <section id="pageAdd">
     <div class="panel">
-      <h2>Camp Details Entry Form</h2>
+      <h2>Camp Entry Form</h2>
+      <div id="formMessage" class="status"></div>
 
       <form id="campForm">
-
-        <div class="section-title">1. Branch and Location Details</div>
-
-        <div class="form-grid">
-
+        <div class="section-title">1. Branch Details</div>
+        <div class="grid">
           <div class="field">
-            <label>SOL ID <span class="required">*</span></label>
+            <label for="solId">Branch / SOL ID *</label>
             <select id="solId" required>
               <option value="">Loading branches...</option>
             </select>
           </div>
-
           <div class="field">
-            <label>Branch Name</label>
-            <input id="branchName" readonly required>
+            <label for="branchName">Branch Name</label>
+            <input id="branchName" readonly>
           </div>
-
           <div class="field">
-            <label>Rural / Urban / Semi Urban</label>
-            <input id="branchCategory" readonly required>
+            <label for="category">Rural / Urban / Semi Urban</label>
+            <input id="category" readonly>
           </div>
+        </div>
 
+        <div class="section-title">2. Camp Location</div>
+        <div class="grid">
           <div class="field">
-            <label>District <span class="required">*</span></label>
+            <label for="district">District *</label>
             <select id="district" required>
-              <option value="">Loading districts...</option>
+              <option value="">Select District</option>
             </select>
           </div>
-
           <div class="field">
-            <label>Block <span class="required">*</span></label>
+            <label for="block">Block *</label>
             <select id="block" required disabled>
               <option value="">Select Block</option>
             </select>
           </div>
-
           <div class="field">
-            <label>Gram Panchayat (GP) <span class="required">*</span></label>
+            <label for="gp">Gram Panchayat (GP) *</label>
             <select id="gp" required disabled>
               <option value="">Select GP</option>
             </select>
           </div>
-
           <div class="field">
-            <label>GP Code</label>
-            <input id="gpCode" readonly required>
+            <label for="gpCode">GP Code</label>
+            <input id="gpCode" readonly>
           </div>
-
           <div class="field">
-            <label>Place of Camp Conducted <span class="required">*</span></label>
-            <input id="campPlace" required placeholder="Auto-filled from GP; editable">
-            <div class="hint">The selected GP name is filled automatically. You can edit the camp venue.</div>
-          </div>
-
-        </div>
-
-        <div class="section-title">2. Programme Details</div>
-
-        <div class="form-grid">
-
-          <div class="field">
-            <label>No. of Programmes <span class="required">*</span></label>
-            <input id="programmes" type="number" min="1" max="50" value="1" required>
-          </div>
-
-          <div class="field full">
-            <label>Date of Programme <span class="required">*</span></label>
-            <div id="programmeDates" class="form-grid"></div>
-            <div class="hint">One date field is provided for each programme.</div>
-          </div>
-
-          <div class="field">
-            <label>Name of Villages Covered <span class="required">*</span></label>
-            <input id="villages" required>
-          </div>
-
-          <div class="field">
-            <label>No. of Villages Covered <span class="required">*</span></label>
-            <input id="villageCount" type="number" min="0" value="0" required>
-          </div>
-
-          <div class="field">
-            <label>No. of Participants <span class="required">*</span></label>
-            <input id="participants" type="number" min="0" value="0" required>
-          </div>
-
-        </div>
-
-        <div class="section-title">3. Credit Facilities Extended</div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label>No. of Accounts <span class="required">*</span></label>
-            <input id="creditAccounts" type="number" min="0" value="0" required>
-          </div>
-
-          <div class="field">
-            <label>Date of Sanction <span class="required">*</span></label>
-            <input id="sanctionDate" type="date" required>
-          </div>
-
-          <div class="field">
-            <label>Amount Sanctioned (In Lakhs) <span class="required">*</span></label>
-            <input id="sanctionAmount" type="number" min="0" step="0.01" value="0" required>
+            <label for="campPlace">Place of Camp Conducted *</label>
+            <input id="campPlace" required placeholder="Enter camp location">
+            <div class="hint">Automatically filled from selected GP; editable.</div>
           </div>
         </div>
 
-        <div class="section-title">4. Deposit Accounts and Activation</div>
-
-        <div class="form-grid">
-          <div class="field"><label>BSBD *</label><input id="bsbd" type="number" min="0" value="0" required></div>
-          <div class="field"><label>Savings *</label><input id="savings" type="number" min="0" value="0" required></div>
-          <div class="field"><label>RD *</label><input id="rd" type="number" min="0" value="0" required></div>
-          <div class="field"><label>TD *</label><input id="td" type="number" min="0" value="0" required></div>
-          <div class="field"><label>No. of Accounts Activated (Inoperative to Operative) *</label><input id="activatedAccounts" type="number" min="0" value="0" required></div>
-        </div>
-
-        <div class="section-title">5. Debit Cards and RuPay Kisan Cards</div>
-
-        <div class="form-grid">
-          <div class="field"><label>Debit Cards Issued *</label><input id="debitIssued" type="number" min="0" value="0" required></div>
-          <div class="field"><label>RuPay Kisan Cards Issued *</label><input id="kisanIssued" type="number" min="0" value="0" required></div>
-          <div class="field"><label>Debit Cards Activated *</label><input id="debitActivated" type="number" min="0" value="0" required></div>
-          <div class="field"><label>RuPay Kisan Cards Activated *</label><input id="kisanActivated" type="number" min="0" value="0" required></div>
-        </div>
-
-        <div class="section-title">6. Social Security Schemes</div>
-
-        <div class="form-grid">
-          <div class="field"><label>PMSBY Sourced *</label><input id="pmsbySourced" type="number" min="0" value="0" required></div>
-          <div class="field"><label>PMSBY Opened in System *</label><input id="pmsbyOpened" type="number" min="0" value="0" required></div>
-          <div class="field"><label>PMJJBY Sourced *</label><input id="pmjjbySourced" type="number" min="0" value="0" required></div>
-          <div class="field"><label>PMJJBY Opened in System *</label><input id="pmjjbyOpened" type="number" min="0" value="0" required></div>
-          <div class="field"><label>APY Sourced *</label><input id="apySourced" type="number" min="0" value="0" required></div>
-          <div class="field"><label>APY Opened in System *</label><input id="apyOpened" type="number" min="0" value="0" required></div>
-        </div>
-
-        <div class="section-title">7. Digital Banking</div>
-
-        <div class="form-grid">
+        <div class="section-title">3. Programme Details</div>
+        <div class="grid">
           <div class="field">
-            <label>Customers Applied for Mobile / Internet Banking *</label>
-            <input id="digitalApplied" type="number" min="0" value="0" required>
+            <label for="programmes">No. of Programmes *</label>
+            <input type="number" id="programmes" min="1" max="50" value="1" required>
           </div>
+        </div>
+        <label style="margin-top:14px">Date of Programme *</label>
+        <div id="programmeDates" class="date-list"></div>
+        <div class="hint">Select a date for each programme. All dates will be saved in the same spreadsheet cell.</div>
 
+        <div class="section-title">4. Coverage and Credit Details</div>
+        <div class="grid">
           <div class="field">
-            <label>Customers Downloaded / Activated Bank's App / BHIM *</label>
-            <input id="appActivated" type="number" min="0" value="0" required>
+            <label for="villages">Name of Villages Covered *</label>
+            <textarea id="villages" required placeholder="Enter village names"></textarea>
+          </div>
+          <div class="field">
+            <label for="villageCount">No. of Villages Covered *</label>
+            <input type="number" id="villageCount" min="0" value="0" required>
+          </div>
+          <div class="field">
+            <label for="creditAccounts">No. of Accounts (Credit Facilities Extended) *</label>
+            <input type="number" id="creditAccounts" min="0" value="0" required>
+          </div>
+          <div class="field">
+            <label for="sanctionDate">Date of Sanction *</label>
+            <input type="date" id="sanctionDate" required>
+          </div>
+          <div class="field">
+            <label for="sanctionAmount">Amount Sanctioned (In lakhs) *</label>
+            <input type="number" id="sanctionAmount" min="0" step="0.01" value="0" required>
+          </div>
+          <div class="field">
+            <label for="participants">No. of Participants *</label>
+            <input type="number" id="participants" min="0" value="0" required>
           </div>
         </div>
 
-        <div class="section-title">8. Remarks and Photographs</div>
+        <div class="section-title">5. Deposit Accounts</div>
+        <div class="grid">
+          <div class="field"><label for="bsbd">BSBD *</label><input type="number" id="bsbd" min="0" value="0" required></div>
+          <div class="field"><label for="savings">Savings *</label><input type="number" id="savings" min="0" value="0" required></div>
+          <div class="field"><label for="rd">RD *</label><input type="number" id="rd" min="0" value="0" required></div>
+          <div class="field"><label for="td">TD *</label><input type="number" id="td" min="0" value="0" required></div>
+          <div class="field"><label for="accountsActivated">Accounts Activated (Inoperative to Operative) *</label><input type="number" id="accountsActivated" min="0" value="0" required></div>
+        </div>
 
-        <div class="form-grid">
-          <div class="field full">
-            <label>Remark</label>
-            <textarea id="remarks" placeholder="Enter remarks"></textarea>
+        <div class="section-title">6. Debit Card and RuPay Kisan Card</div>
+        <div class="grid">
+          <div class="field"><label for="debitIssued">Debit Cards Issued *</label><input type="number" id="debitIssued" min="0" value="0" required></div>
+          <div class="field"><label for="rupayKisanIssued">RuPay Kisan Cards Issued *</label><input type="number" id="rupayKisanIssued" min="0" value="0" required></div>
+          <div class="field"><label for="debitActivated">Debit Cards Activated *</label><input type="number" id="debitActivated" min="0" value="0" required></div>
+          <div class="field"><label for="rupayKisanActivated">RuPay Kisan Cards Activated *</label><input type="number" id="rupayKisanActivated" min="0" value="0" required></div>
+        </div>
+
+        <div class="section-title">7. Social Security Schemes</div>
+        <div class="grid">
+          <div class="field"><label for="pmsbySourced">PMSBY Sourced *</label><input type="number" id="pmsbySourced" min="0" value="0" required></div>
+          <div class="field"><label for="pmsbyOpened">PMSBY Opened in System *</label><input type="number" id="pmsbyOpened" min="0" value="0" required></div>
+          <div class="field"><label for="pmjjbySourced">PMJJBY Sourced *</label><input type="number" id="pmjjbySourced" min="0" value="0" required></div>
+          <div class="field"><label for="pmjjbyOpened">PMJJBY Opened in System *</label><input type="number" id="pmjjbyOpened" min="0" value="0" required></div>
+          <div class="field"><label for="apySourced">APY Sourced *</label><input type="number" id="apySourced" min="0" value="0" required></div>
+          <div class="field"><label for="apyOpened">APY Opened in System *</label><input type="number" id="apyOpened" min="0" value="0" required></div>
+        </div>
+
+        <div class="section-title">8. Digital Banking</div>
+        <div class="grid">
+          <div class="field">
+            <label for="mobileInternetApplied">Customers Applied for Mobile / Internet Banking *</label>
+            <input type="number" id="mobileInternetApplied" min="0" value="0" required>
           </div>
-
-          <div class="field full">
-            <label>Camp Photographs (Maximum 5)</label>
-            <div class="photo-box">
-              <input id="photos" type="file" accept="image/jpeg,image/png" multiple>
-              <p class="hint">JPG/JPEG or PNG. Maximum 5 photos, up to 5 MB each. Photo metadata is not intentionally altered.</p>
-              <div id="photoPreview" class="preview-grid"></div>
-            </div>
+          <div class="field">
+            <label for="appBhimActivated">Customer Downloaded / Activated Bank App / BHIM *</label>
+            <input type="number" id="appBhimActivated" min="0" value="0" required>
           </div>
         </div>
+
+        <div class="section-title">9. Remarks and Photographs</div>
+        <div class="grid">
+          <div class="field">
+            <label for="remark">Remark</label>
+            <textarea id="remark" placeholder="Enter remarks, if any"></textarea>
+          </div>
+          <div class="field">
+            <label for="photos">Upload Camp Photos (Maximum 5)</label>
+            <input type="file" id="photos" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple>
+            <div class="hint">JPG / JPEG / PNG only. Maximum 2 MB per photo. Original image files are uploaded without canvas compression to preserve available EXIF metadata.</div>
+          </div>
+        </div>
+        <div id="photoPreview" class="photo-grid"></div>
 
         <div class="actions">
-          <button type="submit" id="submitBtn" class="btn primary">Submit Camp Details</button>
-          <button type="reset" class="btn secondary">Reset Form</button>
+          <button type="submit" id="submitBtn" class="primary">Submit Camp Details</button>
+          <button type="reset" class="secondary">Reset Form</button>
         </div>
-
       </form>
     </div>
   </section>
 
-  <!-- VIEW CAMPS -->
-  <section id="viewPage" class="hidden">
+  <!-- VIEW REPORTS -->
+  <section id="pageView" class="hidden">
     <div class="panel">
-      <h2>Submitted Camp Details</h2>
-      <button class="btn primary" onclick="loadReports()">Refresh Records</button>
-
-      <div class="table-wrap" style="margin-top:16px">
+      <h2>Camp Details</h2>
+      <div class="actions" style="margin-top:0;margin-bottom:12px">
+        <button class="secondary" onclick="loadReports()">Refresh Records</button>
+      </div>
+      <div id="reportStatus" class="loading">Loading records...</div>
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Sr. No.</th>
-              <th>SOL ID</th>
-              <th>Branch Name</th>
-              <th>District</th>
-              <th>Block</th>
-              <th>GP</th>
-              <th>Camp Date(s)</th>
-              <th>Participants</th>
-              <th>Photos</th>
+              <th>Sr.</th><th>SOL</th><th>Branch</th><th>District</th>
+              <th>Block</th><th>GP</th><th>Camp Place</th>
+              <th>Programme Dates</th><th>Participants</th><th>Villages</th>
+              <th>Photo</th>
             </tr>
           </thead>
-          <tbody id="reportRows">
-            <tr><td colspan="9">Click Refresh Records to load records.</td></tr>
-          </tbody>
+          <tbody id="reportBody"></tbody>
         </table>
       </div>
     </div>
   </section>
 
   <!-- DASHBOARD -->
-  <section id="dashboardPage" class="hidden">
+  <section id="pageDashboard" class="hidden">
     <div class="panel">
-      <h2>Camp Summary Dashboard</h2>
-
-      <div class="cards">
-        <div class="stat"><small>Total Camps</small><strong id="totalCamps">0</strong></div>
-        <div class="stat"><small>Total Participants</small><strong id="totalParticipants">0</strong></div>
-        <div class="stat"><small>Total Villages Covered</small><strong id="totalVillages">0</strong></div>
+      <h2>Camp Dashboard</h2>
+      <div class="actions" style="margin-top:0;margin-bottom:12px">
+        <button class="secondary" onclick="loadDashboard()">Refresh Dashboard</button>
       </div>
-
-      <div class="actions">
-        <button class="btn primary" onclick="loadReports()">Refresh Dashboard</button>
+      <div class="cards">
+        <div class="metric"><strong id="totalCamps">0</strong><span>Total Camps</span></div>
+        <div class="metric"><strong id="totalParticipants">0</strong><span>Total Participants</span></div>
+        <div class="metric"><strong id="totalVillages">0</strong><span>Villages Covered</span></div>
+        <div class="metric"><strong id="totalBranches">0</strong><span>Branches Reported</span></div>
       </div>
     </div>
   </section>
-
 </div>
 
 <footer>
-  <strong>NUKKAD GREEN</strong><br>
-  DFS Saturation Camp Management<br>
-  IT &amp; FI Department, RO Jabalpur
+  Nukkad Green | DFS Saturation Camp Management Portal<br>
+  Maintained and developed by IT & FI Department, RO Jabalpur
 </footer>
 
 <script>
+  // Master data is loaded only once per page opening.
+  let MASTER_DATA = null;
+  let SELECTED_PHOTOS = [];
   const $ = id => document.getElementById(id);
 
-  let masterData = {
-    districts: [],
-    blocks: [],
-    gps: [],
-    branches: []
-  };
-
-  let selectedPhotos = [];
-
-  function showStatus(message, type) {
-    const box = $("status");
-    box.className = "status " + type;
-    box.textContent = message;
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  function todayString() {
+    const d = new Date();
+    const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0,10);
   }
 
-  function clearStatus() {
-    $("status").className = "status";
-    $("status").textContent = "";
+  function showStatus(id, message, type) {
+    const el = $(id);
+    el.className = "status " + type;
+    el.textContent = message;
   }
 
-  function showPage(pageId, button) {
-    ["addPage", "viewPage", "dashboardPage"].forEach(id => {
-      $(id).classList.toggle("hidden", id !== pageId);
-    });
-
-    document.querySelectorAll(".nav button").forEach(btn => btn.classList.remove("active"));
-    button.classList.add("active");
-    clearStatus();
-
-    if (pageId !== "addPage") loadReports();
-  }
-
-  function setOptions(element, values, placeholder) {
-    element.innerHTML = "";
-
-    const first = document.createElement("option");
-    first.value = "";
-    first.textContent = placeholder;
-    element.appendChild(first);
-
-    values.forEach(value => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = value;
-      element.appendChild(option);
-    });
+  function clearStatus(id) {
+    const el = $(id);
+    el.className = "status";
+    el.textContent = "";
   }
 
   function loadMasterData() {
-    $("solId").innerHTML = '<option value="">Loading branches...</option>';
-    $("district").innerHTML = '<option value="">Loading districts...</option>';
+    $("loadingMaster").style.display = "block";
+    $("masterError").style.display = "none";
 
     google.script.run
       .withSuccessHandler(data => {
-        if (!data) {
-          showStatus("No master data was returned by Code.gs.", "error");
-          return;
-        }
+        MASTER_DATA = data || {};
+        populateBranches();
+        populateDistricts();
+        $("loadingMaster").style.display = "none";
 
-        masterData = data;
-
-        // Branch dropdown
-        const branches = data.branches || [];
-        $("solId").innerHTML = '<option value="">Select SOL ID</option>';
-
-        if (branches.length === 0) {
-          $("solId").innerHTML = '<option value="">No branches found</option>';
-          showStatus("No branches found. Check Branch Master tab and columns B and C.", "error");
-        } else {
-          branches.forEach(branch => {
-            const option = document.createElement("option");
-            option.value = branch.solId;
-            option.textContent = branch.solId + " - " + branch.branchName;
-            $("solId").appendChild(option);
-          });
-        }
-
-        // District dropdown
-        setOptions($("district"), data.districts || [], "Select District");
-
-        if (!(data.districts || []).length) {
-          showStatus("No districts found. Check DFS CAMP columns B to F.", "error");
+        if (!MASTER_DATA.branches || !MASTER_DATA.branches.length) {
+          showStatus("masterError",
+            "No branches found. Check Branch Master columns B and C.",
+            "error");
         }
       })
-      .withFailureHandler(error => {
-        $("solId").innerHTML = '<option value="">Unable to load branches</option>';
-        $("district").innerHTML = '<option value="">Unable to load districts</option>';
-        showStatus("Master data loading error: " + error.message, "error");
+      .withFailureHandler(err => {
+        $("loadingMaster").style.display = "none";
+        showStatus("masterError",
+          "Master data could not be loaded: " + err.message,
+          "error");
       })
       .getData();
   }
 
-  // Branch selection
-  $("solId").addEventListener("change", function() {
-    const selected = masterData.branches.find(
-      branch => String(branch.solId) === String(this.value)
-    );
+  function setOptions(select, placeholder, values, getValue, getLabel) {
+    select.innerHTML = "";
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = placeholder;
+    select.appendChild(first);
 
-    $("branchName").value = selected ? selected.branchName : "";
-    $("branchCategory").value = selected ? selected.category : "";
+    values.forEach(item => {
+      const option = document.createElement("option");
+      option.value = getValue(item);
+      option.textContent = getLabel(item);
+      select.appendChild(option);
+    });
+  }
+
+  function populateBranches() {
+    const branches = MASTER_DATA.branches || [];
+    setOptions($("solId"), "Select Branch", branches,
+      b => b.solId,
+      b => b.solId + " - " + b.branchName);
+  }
+
+  function populateDistricts() {
+    const districts = MASTER_DATA.districts || [];
+    setOptions($("district"), "Select District", districts,
+      d => d, d => d);
+  }
+
+  $("solId").addEventListener("change", function() {
+    const branch = (MASTER_DATA?.branches || [])
+      .find(b => b.solId === this.value);
+
+    $("branchName").value = branch ? branch.branchName : "";
+    $("category").value = branch ? branch.category : "";
   });
 
-  // District -> Block
   $("district").addEventListener("change", function() {
     const district = this.value;
+    const blocks = (MASTER_DATA?.blocks || [])
+      .filter(b => b.district === district)
+      .map(b => b.block);
 
-    const blocks = [...new Set(
-      masterData.blocks
-        .filter(item => item.district === district)
-        .map(item => item.block)
-    )];
+    setOptions($("block"), "Select Block", [...new Set(blocks)].sort(),
+      x => x, x => x);
 
-    setOptions($("block"), blocks, "Select Block");
     $("block").disabled = !district;
-
-    setOptions($("gp"), [], "Select GP");
+    setOptions($("gp"), "Select GP", [], x => x, x => x);
     $("gp").disabled = true;
     $("gpCode").value = "";
     $("campPlace").value = "";
   });
 
-  // Block -> GP
   $("block").addEventListener("change", function() {
     const district = $("district").value;
     const block = this.value;
 
-    const gps = masterData.gps.filter(item =>
-      item.district === district && item.block === block
-    );
+    const gps = (MASTER_DATA?.gps || [])
+      .filter(g => g.district === district && g.block === block);
 
-    $("gp").innerHTML = '<option value="">Select GP</option>';
-
-    gps.forEach(item => {
-      const option = document.createElement("option");
-      option.value = item.gp;
-      option.textContent = item.gp + " - " + item.gpCode;
-      option.dataset.code = item.gpCode;
-      $("gp").appendChild(option);
-    });
+    setOptions($("gp"), "Select GP", gps,
+      g => g.gp + "|" + g.gpCode,
+      g => g.gp + (g.gpCode ? " (" + g.gpCode + ")" : ""));
 
     $("gp").disabled = !block;
     $("gpCode").value = "";
     $("campPlace").value = "";
   });
 
-  // GP -> GP Code and editable camp place
   $("gp").addEventListener("change", function() {
-    const selected = this.options[this.selectedIndex];
-
-    $("gpCode").value = selected ? selected.dataset.code || "" : "";
-    $("campPlace").value = this.value || "";
+    if (!this.value) {
+      $("gpCode").value = "";
+      $("campPlace").value = "";
+      return;
+    }
+    const parts = this.value.split("|");
+    const gpName = parts[0];
+    const gpCode = parts.slice(1).join("|");
+    $("gpCode").value = gpCode;
+    $("campPlace").value = gpName;
   });
 
-  // Dynamic programme dates
   function updateProgrammeDates() {
-    const count = Math.max(1, Math.min(50, Number($("programmes").value) || 1));
-    const container = $("programmeDates");
+    const count = Math.max(1, Math.min(50,
+      Number($("programmes").value) || 1));
+    $("programmes").value = count;
 
-    const oldDates = Array.from(container.querySelectorAll(".programme-date"))
+    const holder = $("programmeDates");
+    const oldValues = [...holder.querySelectorAll("input")]
       .map(input => input.value);
 
-    container.innerHTML = "";
-
+    holder.innerHTML = "";
     for (let i = 0; i < count; i++) {
-      const wrapper = document.createElement("div");
-      wrapper.className = "field";
+      const div = document.createElement("div");
+      div.className = "field";
 
       const label = document.createElement("label");
-      label.textContent = "Programme Date " + (i + 1);
+      label.textContent = "Programme " + (i + 1) + " Date *";
 
       const input = document.createElement("input");
       input.type = "date";
-      input.className = "programme-date";
       input.required = true;
-      input.value = oldDates[i] || new Date().toISOString().slice(0, 10);
+      input.className = "programme-date";
+      input.value = oldValues[i] || todayString();
 
-      wrapper.appendChild(label);
-      wrapper.appendChild(input);
-      container.appendChild(wrapper);
+      div.appendChild(label);
+      div.appendChild(input);
+      holder.appendChild(div);
     }
   }
 
   $("programmes").addEventListener("input", updateProgrammeDates);
 
-  function getProgrammeDates() {
-    return Array.from(document.querySelectorAll(".programme-date"))
-      .map(input => input.value);
-  }
-
-  // Photo preview and removal
   $("photos").addEventListener("change", function() {
-    const files = Array.from(this.files || []);
+    const files = [...this.files];
 
-    if (files.length > 5) {
-      showStatus("Maximum 5 photographs are allowed.", "error");
-      selectedPhotos = [];
+    if (files.length + SELECTED_PHOTOS.length > 5) {
+      alert("Maximum 5 photos are allowed.");
       this.value = "";
-      renderPhotos();
       return;
     }
 
-    const valid = files.every(file =>
-      ["image/jpeg", "image/png"].includes(file.type)
-    );
+    files.forEach(file => {
+      if (!["image/jpeg","image/png"].includes(file.type)) {
+        alert("Only JPG, JPEG and PNG photos are allowed.");
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        alert(file.name + " exceeds 2 MB.");
+        return;
+      }
+      SELECTED_PHOTOS.push(file);
+    });
 
-    if (!valid) {
-      showStatus("Only JPG/JPEG and PNG photographs are allowed.", "error");
-      selectedPhotos = [];
-      this.value = "";
-      renderPhotos();
-      return;
-    }
-
-    const tooLarge = files.find(file => file.size > 5 * 1024 * 1024);
-    if (tooLarge) {
-      showStatus("Each photograph must be 5 MB or smaller: " + tooLarge.name, "error");
-      selectedPhotos = [];
-      this.value = "";
-      renderPhotos();
-      return;
-    }
-
-    selectedPhotos = files;
-    renderPhotos();
-    clearStatus();
+    this.value = "";
+    renderPhotoPreview();
   });
 
-  function renderPhotos() {
-    const preview = $("photoPreview");
-    preview.innerHTML = "";
+  function renderPhotoPreview() {
+    const holder = $("photoPreview");
+    holder.innerHTML = "";
 
-    selectedPhotos.forEach((file, index) => {
+    SELECTED_PHOTOS.forEach((file, index) => {
       const reader = new FileReader();
-
-      reader.onload = event => {
+      reader.onload = function(e) {
         const item = document.createElement("div");
         item.className = "photo-item";
 
-        const image = document.createElement("img");
-        image.src = event.target.result;
-        image.alt = "Camp photo " + (index + 1);
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        img.alt = file.name;
+
+        const name = document.createElement("div");
+        name.className = "hint";
+        name.textContent = file.name;
 
         const remove = document.createElement("button");
+        remove.className = "danger";
         remove.type = "button";
         remove.textContent = "Remove";
-        remove.onclick = () => {
-          selectedPhotos.splice(index, 1);
-          syncPhotos();
-          renderPhotos();
+        remove.onclick = function() {
+          SELECTED_PHOTOS.splice(index, 1);
+          renderPhotoPreview();
         };
 
-        item.appendChild(image);
-        item.appendChild(remove);
-        preview.appendChild(item);
+        item.append(img, name, remove);
+        holder.appendChild(item);
       };
-
       reader.readAsDataURL(file);
     });
   }
 
-  function syncPhotos() {
-    const transfer = new DataTransfer();
-    selectedPhotos.forEach(file => transfer.items.add(file));
-    $("photos").files = transfer.files;
-  }
-
-  function readPhoto(file) {
-    return new Promise((resolve, reject) => {
+  function filesToBase64(files) {
+    return Promise.all(files.map(file => new Promise((resolve, reject) => {
       const reader = new FileReader();
-
       reader.onload = () => {
+        const dataUrl = reader.result;
         resolve({
           name: file.name,
           mimeType: file.type,
-          data: String(reader.result).split(",")[1]
+          data: String(dataUrl).split(",")[1]
         });
       };
-
-      reader.onerror = () => reject(new Error("Unable to read photo: " + file.name));
+      reader.onerror = reject;
       reader.readAsDataURL(file);
-    });
+    })));
   }
 
-  function getFormData() {
+  function formValue(id) {
+    return $(id).value;
+  }
+
+  function collectFormData() {
     return {
-      solId: $("solId").value,
-      branchName: $("branchName").value,
-      category: $("branchCategory").value,
-
-      district: $("district").value,
-      block: $("block").value,
-      gp: $("gp").value,
-      gpCode: $("gpCode").value,
-      campPlace: $("campPlace").value,
-
-      programmes: Number($("programmes").value),
-      programmeDates: getProgrammeDates(),
-
-      villages: $("villages").value,
-      villageCount: Number($("villageCount").value),
-      participants: Number($("participants").value),
-
-      creditAccounts: Number($("creditAccounts").value),
-      sanctionDate: $("sanctionDate").value,
-      sanctionAmount: Number($("sanctionAmount").value),
-
-      bsbd: Number($("bsbd").value),
-      savings: Number($("savings").value),
-      rd: Number($("rd").value),
-      td: Number($("td").value),
-      activatedAccounts: Number($("activatedAccounts").value),
-
-      debitIssued: Number($("debitIssued").value),
-      kisanIssued: Number($("kisanIssued").value),
-      debitActivated: Number($("debitActivated").value),
-      kisanActivated: Number($("kisanActivated").value),
-
-      pmsbySourced: Number($("pmsbySourced").value),
-      pmsbyOpened: Number($("pmsbyOpened").value),
-      pmjjbySourced: Number($("pmjjbySourced").value),
-      pmjjbyOpened: Number($("pmjjbyOpened").value),
-      apySourced: Number($("apySourced").value),
-      apyOpened: Number($("apyOpened").value),
-
-      digitalApplied: Number($("digitalApplied").value),
-      appActivated: Number($("appActivated").value),
-
-      remarks: $("remarks").value
+      solId: formValue("solId"),
+      district: formValue("district"),
+      block: formValue("block"),
+      gp: formValue("gp").split("|")[0] || "",
+      gpCode: formValue("gpCode"),
+      campPlace: formValue("campPlace"),
+      programmes: formValue("programmes"),
+      programmeDates: [...document.querySelectorAll(".programme-date")]
+        .map(x => x.value),
+      villages: formValue("villages"),
+      villageCount: formValue("villageCount"),
+      creditAccounts: formValue("creditAccounts"),
+      sanctionDate: formValue("sanctionDate"),
+      sanctionAmount: formValue("sanctionAmount"),
+      participants: formValue("participants"),
+      bsbd: formValue("bsbd"),
+      savings: formValue("savings"),
+      rd: formValue("rd"),
+      td: formValue("td"),
+      accountsActivated: formValue("accountsActivated"),
+      debitIssued: formValue("debitIssued"),
+      rupayKisanIssued: formValue("rupayKisanIssued"),
+      debitActivated: formValue("debitActivated"),
+      rupayKisanActivated: formValue("rupayKisanActivated"),
+      pmsbySourced: formValue("pmsbySourced"),
+      pmsbyOpened: formValue("pmsbyOpened"),
+      pmjjbySourced: formValue("pmjjbySourced"),
+      pmjjbyOpened: formValue("pmjjbyOpened"),
+      apySourced: formValue("apySourced"),
+      apyOpened: formValue("apyOpened"),
+      mobileInternetApplied: formValue("mobileInternetApplied"),
+      appBhimActivated: formValue("appBhimActivated"),
+      remark: formValue("remark")
     };
   }
 
-  // Submit camp
-  $("campForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
-    clearStatus();
+  $("campForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    clearStatus("formMessage");
 
-    if (!this.reportValidity()) return;
-
-    if (!$("branchName").value || !$("branchCategory").value) {
-      showStatus("Please select a valid SOL ID from the Branch Master dropdown.", "error");
-      return;
-    }
-
-    if (getProgrammeDates().some(date => !date)) {
-      showStatus("Please select all programme dates.", "error");
+    if (!MASTER_DATA) {
+      showStatus("formMessage", "Master data is still loading. Please wait.", "error");
       return;
     }
 
@@ -861,154 +674,135 @@
     button.textContent = "Submitting...";
 
     try {
-      const photos = await Promise.all(selectedPhotos.map(readPhoto));
+      const data = collectFormData();
+      const photos = await filesToBase64(SELECTED_PHOTOS);
 
       google.script.run
         .withSuccessHandler(result => {
+          showStatus("formMessage",
+            result.message + " Serial No.: " + result.srNo,
+            "ok");
+          $("campForm").reset();
+          SELECTED_PHOTOS = [];
+          $("photoPreview").innerHTML = "";
+          $("branchName").value = "";
+          $("category").value = "";
+          $("gpCode").value = "";
+          $("block").disabled = true;
+          $("gp").disabled = true;
+          updateProgrammeDates();
           button.disabled = false;
           button.textContent = "Submit Camp Details";
-
-          if (result && result.success) {
-            showStatus(result.message + " Reference No.: " + result.srNo, "success");
-            resetCampForm();
-          } else {
-            showStatus((result && result.message) || "Submission failed.", "error");
-          }
         })
-        .withFailureHandler(error => {
+        .withFailureHandler(err => {
+          showStatus("formMessage", "Submission failed: " + err.message, "error");
           button.disabled = false;
           button.textContent = "Submit Camp Details";
-          showStatus("Submission error: " + error.message, "error");
         })
-        .submitCamp(getFormData(), photos);
+        .submitCamp(data, photos);
 
-    } catch (error) {
+    } catch (err) {
+      showStatus("formMessage", "Could not prepare photos: " + err.message, "error");
       button.disabled = false;
       button.textContent = "Submit Camp Details";
-      showStatus(error.message, "error");
     }
   });
 
-  function resetCampForm() {
-    $("campForm").reset();
-
-    selectedPhotos = [];
-    $("photoPreview").innerHTML = "";
-
-    $("branchName").value = "";
-    $("branchCategory").value = "";
-    $("gpCode").value = "";
-
-    $("block").disabled = true;
-    $("gp").disabled = true;
-
-    setOptions($("block"), [], "Select Block");
-    setOptions($("gp"), [], "Select GP");
-
-    $("programmes").value = 1;
-    updateProgrammeDates();
-  }
-
   $("campForm").addEventListener("reset", function() {
     setTimeout(() => {
-      selectedPhotos = [];
+      SELECTED_PHOTOS = [];
       $("photoPreview").innerHTML = "";
       $("branchName").value = "";
-      $("branchCategory").value = "";
+      $("category").value = "";
       $("gpCode").value = "";
       $("block").disabled = true;
       $("gp").disabled = true;
-      setOptions($("block"), [], "Select Block");
-      setOptions($("gp"), [], "Select GP");
-      $("programmes").value = 1;
       updateProgrammeDates();
     }, 0);
   });
 
-  // Reports and dashboard
+  function showPage(page) {
+    $("pageAdd").classList.toggle("hidden", page !== "add");
+    $("pageView").classList.toggle("hidden", page !== "view");
+    $("pageDashboard").classList.toggle("hidden", page !== "dashboard");
+
+    ["navAdd","navView","navDash"].forEach(id =>
+      $(id).classList.remove("active"));
+
+    if (page === "add") $("navAdd").classList.add("active");
+    if (page === "view") {
+      $("navView").classList.add("active");
+      loadReports();
+    }
+    if (page === "dashboard") {
+      $("navDash").classList.add("active");
+      loadDashboard();
+    }
+  }
+
   function loadReports() {
-    $("reportRows").innerHTML = '<tr><td colspan="9">Loading records...</td></tr>';
+    $("reportStatus").textContent = "Loading records...";
+    $("reportBody").innerHTML = "";
 
     google.script.run
-      .withSuccessHandler(data => {
-        const rows = data && data.rows ? data.rows : [];
-        const body = $("reportRows");
-        body.innerHTML = "";
+      .withSuccessHandler(rows => {
+        $("reportStatus").textContent = rows.length
+          ? rows.length + " camp record(s) found."
+          : "No camp records found.";
 
-        let totalParticipants = 0;
-        let totalVillages = 0;
-
-        if (!rows.length) {
-          body.innerHTML = '<tr><td colspan="9">No records found.</td></tr>';
-        }
-
-        rows.forEach((row, index) => {
-          totalParticipants += Number(row.participants || 0);
-          totalVillages += Number(row.villageCount || 0);
-
+        rows.forEach(r => {
           const tr = document.createElement("tr");
+          const cells = [
+            r.srNo, r.solId, r.branchName, r.district, r.block,
+            r.gp, r.campPlace, r.dates, r.participants, r.villageCount
+          ];
 
-          [
-            row.srNo || index + 1,
-            row.solId,
-            row.branchName,
-            row.district,
-            row.block,
-            row.gp,
-            row.campDate,
-            row.participants
-          ].forEach(value => {
+          cells.forEach(value => {
             const td = document.createElement("td");
-            td.textContent = value == null ? "" : value;
+            td.textContent = value || "";
             tr.appendChild(td);
           });
 
-          const photoCell = document.createElement("td");
-          if (row.photoLink) {
-            const link = document.createElement("a");
-            link.href = row.photoLink.split("\n")[0];
-            link.target = "_blank";
-            link.rel = "noopener";
-            link.textContent = "View Photo(s)";
-            photoCell.appendChild(link);
+          const photoTd = document.createElement("td");
+          if (r.photoLinks) {
+            const firstLink = r.photoLinks.split("\n")[0];
+            const a = document.createElement("a");
+            a.href = firstLink;
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.textContent = "View Photo";
+            photoTd.appendChild(a);
           } else {
-            photoCell.textContent = "—";
+            photoTd.textContent = "—";
           }
-
-          tr.appendChild(photoCell);
-          body.appendChild(tr);
+          tr.appendChild(photoTd);
+          $("reportBody").appendChild(tr);
         });
-
-        $("totalCamps").textContent = rows.length;
-        $("totalParticipants").textContent = totalParticipants;
-        $("totalVillages").textContent = totalVillages;
       })
-      .withFailureHandler(error => {
-        $("reportRows").innerHTML =
-          '<tr><td colspan="9">Unable to load reports: ' +
-          escapeHtml(error.message) + '</td></tr>';
-        showStatus("Report loading error: " + error.message, "error");
+      .withFailureHandler(err => {
+        $("reportStatus").textContent = "Unable to load records: " + err.message;
       })
       .getReports();
   }
 
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[character]);
+  function loadDashboard() {
+    google.script.run
+      .withSuccessHandler(data => {
+        $("totalCamps").textContent = data.totalCamps || 0;
+        $("totalParticipants").textContent = data.totalParticipants || 0;
+        $("totalVillages").textContent = data.totalVillages || 0;
+        $("totalBranches").textContent = data.totalBranches || 0;
+      })
+      .withFailureHandler(err => {
+        alert("Dashboard loading failed: " + err.message);
+      })
+      .getDashboard();
   }
 
   // Initial page setup
-  window.addEventListener("load", function() {
-    $("campDate") && ($("campDate").value = new Date().toISOString().slice(0, 10));
-    updateProgrammeDates();
-    loadMasterData();
-  });
+  updateProgrammeDates();
+  $("sanctionDate").value = todayString();
+  loadMasterData();
 </script>
-
 </body>
 </html>
