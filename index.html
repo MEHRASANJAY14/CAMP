@@ -1,0 +1,1088 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nukkad Green | Camp Management</title>
+
+  <style>
+    :root {
+      --green: #006633;
+      --green2: #00994d;
+      --light: #eaf5ee;
+      --bg: #f4f7f5;
+      --text: #24352b;
+      --border: #dce6df;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(120deg, #004d26, #00994d);
+      color: white;
+      padding: 20px 16px;
+    }
+
+    .header-inner {
+      max-width: 1150px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: .3px;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      opacity: .9;
+    }
+
+    .header-tag {
+      border: 1px solid rgba(255,255,255,.5);
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 22px auto;
+      padding: 0 14px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .nav button {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--green);
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .nav button.active {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.035);
+    }
+
+    .panel h2 {
+      color: var(--green);
+      font-size: 19px;
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      color: var(--green);
+      font-size: 15px;
+      font-weight: bold;
+      margin: 24px 0 14px;
+      padding: 10px 12px;
+      background: var(--light);
+      border-left: 4px solid var(--green);
+      border-radius: 4px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field { min-width: 0; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .required { color: #d62828; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 10px;
+      border: 1px solid #cbd8cf;
+      border-radius: 7px;
+      background: white;
+      color: #26382d;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green2);
+      box-shadow: 0 0 0 2px rgba(0,153,77,.1);
+    }
+
+    input[readonly] {
+      background: #f0f4f1;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    .photo-box {
+      border: 2px dashed #9bbda7;
+      background: #f8fcf9;
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .photo-box p {
+      font-size: 12px;
+      color: #64756a;
+      margin: 8px 0 0;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .photo-item {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-item button {
+      width: 100%;
+      border: 0;
+      background: #b42318;
+      color: white;
+      padding: 7px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 7px;
+      padding: 12px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #edf2ee;
+      color: var(--green);
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .status {
+      display: none;
+      padding: 12px;
+      border-radius: 7px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+
+    .status.success {
+      display: block;
+      color: #075c2b;
+      background: #e4f5e9;
+    }
+
+    .status.error {
+      display: block;
+      color: #9b1c1c;
+      background: #fdeaea;
+    }
+
+    .status.info {
+      display: block;
+      color: #174a72;
+      background: #e8f3fb;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: var(--light);
+      border: 1px solid #d5e8da;
+      border-radius: 9px;
+      padding: 16px;
+    }
+
+    .stat small {
+      color: #50685a;
+      display: block;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+      color: var(--green);
+      margin-top: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--light);
+      color: var(--green);
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      background: #064d2b;
+      color: white;
+      padding: 17px 10px;
+      font-size: 12px;
+      margin-top: 35px;
+    }
+
+    @media(max-width: 750px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .header-inner { align-items: flex-start; flex-direction: column; }
+      .panel { padding: 14px; }
+    }
+
+    @media(max-width: 480px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .full { grid-column: auto; }
+      .brand h1 { font-size: 22px; }
+      .nav button { flex: 1; padding: 10px 8px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🌱 Nukkad Green</h1>
+      <p>DFS Saturation Camp Management Portal</p>
+    </div>
+    <div class="header-tag">RO Jabalpur</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="nav">
+    <button class="active" onclick="showPage('addPage', this)">➕ Add Camp</button>
+    <button onclick="showPage('viewPage', this)">📋 View Camps</button>
+    <button onclick="showPage('dashboardPage', this)">📊 Dashboard</button>
+  </div>
+
+  <div id="globalStatus" class="status"></div>
+
+  <!-- ADD CAMP PAGE -->
+  <section id="addPage">
+
+    <div class="panel">
+      <h2>Camp Details Entry Form</h2>
+
+      <form id="campForm">
+
+        <div class="section-title">1. Branch Information</div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>SOL ID <span class="required">*</span></label>
+            <select id="solId" required>
+              <option value="">Select SOL ID</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Branch Name</label>
+            <input id="branchName" readonly required>
+          </div>
+
+          <div class="field">
+            <label>Branch Category</label>
+            <input id="branchCategory" readonly required>
+          </div>
+
+          <div class="field">
+            <label>District <span class="required">*</span></label>
+            <select id="district" required>
+              <option value="">Select District</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Block <span class="required">*</span></label>
+            <select id="block" required disabled>
+              <option value="">Select Block</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Gram Panchayat (GP) <span class="required">*</span></label>
+            <select id="gp" required disabled>
+              <option value="">Select GP</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>GP Code</label>
+            <input id="gpCode" readonly required>
+          </div>
+
+        </div>
+
+        <div class="section-title">2. Programme Information</div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>No. of Programmes <span class="required">*</span></label>
+            <input id="programmes" type="number" min="1" value="1" required>
+          </div>
+
+          <div class="field">
+            <label>Date of Programme <span class="required">*</span></label>
+            <input id="campDate" type="date" required>
+          </div>
+
+          <div class="field">
+            <label>Place of Camp Conducted <span class="required">*</span></label>
+            <input id="campPlace" required placeholder="Enter camp location">
+          </div>
+
+          <div class="field">
+            <label>Name of Villages Covered <span class="required">*</span></label>
+            <input id="villages" required placeholder="Enter village names">
+          </div>
+
+          <div class="field">
+            <label>No. of Villages Covered <span class="required">*</span></label>
+            <input id="villageCount" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>No. of Participants <span class="required">*</span></label>
+            <input id="participants" type="number" min="0" value="0" required>
+          </div>
+
+        </div>
+
+        <div class="section-title">3. Credit Facilities</div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>No. of Accounts (Credit Facilities) <span class="required">*</span></label>
+            <input id="creditAccounts" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>Date of Sanction <span class="required">*</span></label>
+            <input id="sanctionDate" type="date" required>
+          </div>
+
+          <div class="field">
+            <label>Amount Sanctioned (₹ in Lakhs) <span class="required">*</span></label>
+            <input id="sanctionAmount" type="number" min="0" step="0.01" value="0" required>
+          </div>
+
+        </div>
+
+        <div class="section-title">4. Deposit Accounts and Activation</div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>BSBD <span class="required">*</span></label>
+            <input id="bsbd" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>Savings <span class="required">*</span></label>
+            <input id="savings" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>RD <span class="required">*</span></label>
+            <input id="rd" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>TD <span class="required">*</span></label>
+            <input id="td" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>Inoperative to Operative Accounts <span class="required">*</span></label>
+            <input id="activatedAccounts" type="number" min="0" value="0" required>
+          </div>
+
+        </div>
+
+        <div class="section-title">5. Debit Card and RuPay Kisan Card</div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>Debit Cards Issued <span class="required">*</span></label>
+            <input id="debitIssued" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>RuPay Kisan Cards Issued <span class="required">*</span></label>
+            <input id="kisanIssued" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>Debit Cards Activated <span class="required">*</span></label>
+            <input id="debitActivated" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>RuPay Kisan Cards Activated <span class="required">*</span></label>
+            <input id="kisanActivated" type="number" min="0" value="0" required>
+          </div>
+
+        </div>
+
+        <div class="section-title">6. Social Security Schemes</div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>PMSBY Sourced <span class="required">*</span></label>
+            <input id="pmsbySourced" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>PMSBY Opened in System <span class="required">*</span></label>
+            <input id="pmsbyOpened" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>PMJJBY Sourced <span class="required">*</span></label>
+            <input id="pmjjbySourced" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>PMJJBY Opened in System <span class="required">*</span></label>
+            <input id="pmjjbyOpened" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>APY Sourced <span class="required">*</span></label>
+            <input id="apySourced" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>APY Opened in System <span class="required">*</span></label>
+            <input id="apyOpened" type="number" min="0" value="0" required>
+          </div>
+
+        </div>
+
+        <div class="section-title">7. Digital Banking</div>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label>Customers Applied for Mobile/Internet Banking <span class="required">*</span></label>
+            <input id="digitalApplied" type="number" min="0" value="0" required>
+          </div>
+
+          <div class="field">
+            <label>Customers Downloaded/Activated Bank App/BHIM <span class="required">*</span></label>
+            <input id="appActivated" type="number" min="0" value="0" required>
+          </div>
+
+        </div>
+
+        <div class="section-title">8. Remarks and Photographs</div>
+
+        <div class="form-grid">
+
+          <div class="field full">
+            <label>Remarks</label>
+            <textarea id="remarks" placeholder="Enter remarks, if any"></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Camp Photographs (Maximum 5) <span class="required">*</span></label>
+
+            <div class="photo-box">
+              <input
+                id="photos"
+                type="file"
+                accept="image/jpeg,image/png"
+                multiple
+                onchange="previewPhotos(this)"
+              >
+              <p>Upload JPG/JPEG or PNG photographs. Maximum 5 photos per camp. Original photos are selected for upload.</p>
+              <div id="photoPreview" class="preview-grid"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">
+            Submit Camp Details
+          </button>
+          <button type="reset" class="btn btn-secondary" onclick="resetFormLater()">
+            Reset Form
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- VIEW CAMPS PAGE -->
+  <section id="viewPage" class="hidden">
+    <div class="panel">
+      <h2>Submitted Camp Details</h2>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="loadReports()">Refresh Records</button>
+      </div>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr>
+              <th>Sr. No.</th>
+              <th>SOL ID</th>
+              <th>Branch Name</th>
+              <th>District</th>
+              <th>Block</th>
+              <th>Camp Date</th>
+              <th>Participants</th>
+              <th>Photo Link</th>
+            </tr>
+          </thead>
+          <tbody id="reportRows">
+            <tr><td colspan="8">Click Refresh Records to load data.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PAGE -->
+  <section id="dashboardPage" class="hidden">
+    <div class="panel">
+      <h2>Camp Summary Dashboard</h2>
+      <div class="cards">
+        <div class="stat">
+          <small>Total Camps</small>
+          <strong id="totalCamps">0</strong>
+        </div>
+        <div class="stat">
+          <small>Total Participants</small>
+          <strong id="totalParticipants">0</strong>
+        </div>
+        <div class="stat">
+          <small>Total Villages Covered</small>
+          <strong id="totalVillages">0</strong>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="loadReports()">Refresh Dashboard</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <strong>NUKKAD GREEN</strong><br>
+  DFS Saturation Camp Management | IT &amp; FI Department, RO Jabalpur
+</footer>
+
+<script>
+  let masterData = { districts: [], branches: [] };
+  let selectedPhotos = [];
+
+  const $ = id => document.getElementById(id);
+
+  function showStatus(message, type = "info") {
+    const box = $("globalStatus");
+    box.className = "status " + type;
+    box.textContent = message;
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function hideStatus() {
+    $("globalStatus").className = "status";
+    $("globalStatus").textContent = "";
+  }
+
+  function showPage(pageId, button) {
+    ["addPage", "viewPage", "dashboardPage"].forEach(id => {
+      $(id).classList.toggle("hidden", id !== pageId);
+    });
+
+    document.querySelectorAll(".nav button").forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+    hideStatus();
+
+    if (pageId === "viewPage" || pageId === "dashboardPage") {
+      loadReports();
+    }
+  }
+
+  function setOptions(element, values, placeholder) {
+    element.innerHTML = "";
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = placeholder;
+    element.appendChild(first);
+
+    values.forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      element.appendChild(option);
+    });
+  }
+
+  function initPortal() {
+    $("campDate").value = new Date().toISOString().slice(0, 10);
+
+    google.script.run
+      .withSuccessHandler(data => {
+        if (!data) {
+          showStatus("Master data was not returned by the server.", "error");
+          return;
+        }
+
+        masterData = data;
+
+        const districts = data.districts || [];
+        const branches = data.branches || [];
+
+        setOptions($("district"), districts, "Select District");
+
+        $("solId").innerHTML = '<option value="">Select SOL ID</option>';
+
+        branches.forEach(branch => {
+          const option = document.createElement("option");
+          option.value = branch.solId;
+          option.textContent = branch.solId + " - " + branch.branchName;
+          $("solId").appendChild(option);
+        });
+      })
+      .withFailureHandler(error => {
+        showStatus("Unable to load master data: " + error.message, "error");
+      })
+      .getData();
+  }
+
+  $("district").addEventListener("change", function() {
+    const district = this.value;
+    const blocks = (masterData.blocks || [])
+      .filter(item => item.district === district)
+      .map(item => item.block);
+
+    setOptions($("block"), [...new Set(blocks)], "Select Block");
+    setOptions($("gp"), [], "Select GP");
+    $("block").disabled = !district;
+    $("gp").disabled = true;
+    $("gpCode").value = "";
+  });
+
+  $("block").addEventListener("change", function() {
+    const district = $("district").value;
+    const block = this.value;
+
+    const gps = (masterData.gps || [])
+      .filter(item => item.district === district && item.block === block);
+
+    $("gp").innerHTML = '<option value="">Select GP</option>';
+
+    gps.forEach(item => {
+      const option = document.createElement("option");
+      option.value = item.gp;
+      option.textContent = item.gp;
+      option.dataset.code = item.gpCode || "";
+      $("gp").appendChild(option);
+    });
+
+    $("gp").disabled = !block;
+    $("gpCode").value = "";
+  });
+
+  $("gp").addEventListener("change", function() {
+    const selected = this.options[this.selectedIndex];
+    $("gpCode").value = selected ? selected.dataset.code || "" : "";
+  });
+
+  $("solId").addEventListener("change", function() {
+    const branch = (masterData.branches || [])
+      .find(item => String(item.solId) === String(this.value));
+
+    $("branchName").value = branch ? branch.branchName : "";
+    $("branchCategory").value = branch ? branch.category : "";
+  });
+
+  function previewPhotos(input) {
+    const files = Array.from(input.files || []);
+
+    if (files.length > 5) {
+      showStatus("You can upload a maximum of 5 photos.", "error");
+      input.value = "";
+      selectedPhotos = [];
+      renderPhotoPreview();
+      return;
+    }
+
+    const valid = files.every(file =>
+      ["image/jpeg", "image/png"].includes(file.type)
+    );
+
+    if (!valid) {
+      showStatus("Only JPG/JPEG and PNG photos are allowed.", "error");
+      input.value = "";
+      selectedPhotos = [];
+      renderPhotoPreview();
+      return;
+    }
+
+    selectedPhotos = files;
+    renderPhotoPreview();
+    hideStatus();
+  }
+
+  function renderPhotoPreview() {
+    const preview = $("photoPreview");
+    preview.innerHTML = "";
+
+    selectedPhotos.forEach((file, index) => {
+      const reader = new FileReader();
+
+      reader.onload = event => {
+        const item = document.createElement("div");
+        item.className = "photo-item";
+
+        const img = document.createElement("img");
+        img.src = event.target.result;
+        img.alt = "Camp photograph " + (index + 1);
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.onclick = () => {
+          selectedPhotos.splice(index, 1);
+          syncFileInput();
+          renderPhotoPreview();
+        };
+
+        item.appendChild(img);
+        item.appendChild(remove);
+        preview.appendChild(item);
+      };
+
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function syncFileInput() {
+    const transfer = new DataTransfer();
+    selectedPhotos.forEach(file => transfer.items.add(file));
+    $("photos").files = transfer.files;
+  }
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        const result = String(reader.result);
+        resolve({
+          name: file.name,
+          mimeType: file.type,
+          data: result.split(",")[1]
+        });
+      };
+
+      reader.onerror = () => reject(new Error("Could not read " + file.name));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function collectFormData() {
+    return {
+      solId: $("solId").value,
+      branchName: $("branchName").value,
+      category: $("branchCategory").value,
+      district: $("district").value,
+      block: $("block").value,
+      gp: $("gp").value,
+      gpCode: $("gpCode").value,
+
+      programmes: Number($("programmes").value),
+      campDate: $("campDate").value,
+      campPlace: $("campPlace").value,
+      villages: $("villages").value,
+      villageCount: Number($("villageCount").value),
+      participants: Number($("participants").value),
+
+      creditAccounts: Number($("creditAccounts").value),
+      sanctionDate: $("sanctionDate").value,
+      sanctionAmount: Number($("sanctionAmount").value),
+
+      bsbd: Number($("bsbd").value),
+      savings: Number($("savings").value),
+      rd: Number($("rd").value),
+      td: Number($("td").value),
+      activatedAccounts: Number($("activatedAccounts").value),
+
+      debitIssued: Number($("debitIssued").value),
+      kisanIssued: Number($("kisanIssued").value),
+      debitActivated: Number($("debitActivated").value),
+      kisanActivated: Number($("kisanActivated").value),
+
+      pmsbySourced: Number($("pmsbySourced").value),
+      pmsbyOpened: Number($("pmsbyOpened").value),
+      pmjjbySourced: Number($("pmjjbySourced").value),
+      pmjjbyOpened: Number($("pmjjbyOpened").value),
+      apySourced: Number($("apySourced").value),
+      apyOpened: Number($("apyOpened").value),
+
+      digitalApplied: Number($("digitalApplied").value),
+      appActivated: Number($("appActivated").value),
+      remarks: $("remarks").value
+    };
+  }
+
+  $("campForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    hideStatus();
+
+    if (!$("campForm").reportValidity()) return;
+
+    if (selectedPhotos.length > 5) {
+      showStatus("Maximum 5 photographs are allowed.", "error");
+      return;
+    }
+
+    const button = $("submitBtn");
+    button.disabled = true;
+    button.textContent = "Uploading...";
+
+    try {
+      const photoData = await Promise.all(selectedPhotos.map(readFileAsBase64));
+      const formData = collectFormData();
+
+      google.script.run
+        .withSuccessHandler(result => {
+          button.disabled = false;
+          button.textContent = "Submit Camp Details";
+
+          if (result && result.success) {
+            showStatus(result.message || "Camp details submitted successfully.", "success");
+            $("campForm").reset();
+            selectedPhotos = [];
+            $("photoPreview").innerHTML = "";
+            $("campDate").value = new Date().toISOString().slice(0, 10);
+            $("block").disabled = true;
+            $("gp").disabled = true;
+            $("branchName").value = "";
+            $("branchCategory").value = "";
+            $("gpCode").value = "";
+          } else {
+            showStatus((result && result.message) || "Submission failed.", "error");
+          }
+        })
+        .withFailureHandler(error => {
+          button.disabled = false;
+          button.textContent = "Submit Camp Details";
+          showStatus("Submission error: " + error.message, "error");
+        })
+        .submitCamp(formData, photoData);
+
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = "Submit Camp Details";
+      showStatus(error.message, "error");
+    }
+  });
+
+  function resetFormLater() {
+    setTimeout(() => {
+      selectedPhotos = [];
+      $("photoPreview").innerHTML = "";
+      $("campDate").value = new Date().toISOString().slice(0, 10);
+      $("block").disabled = true;
+      $("gp").disabled = true;
+      $("branchName").value = "";
+      $("branchCategory").value = "";
+      $("gpCode").value = "";
+      hideStatus();
+    }, 0);
+  }
+
+  function loadReports() {
+    $("reportRows").innerHTML = '<tr><td colspan="8">Loading records...</td></tr>';
+
+    google.script.run
+      .withSuccessHandler(data => {
+        const rows = (data && data.rows) || [];
+        $("reportRows").innerHTML = "";
+
+        let participants = 0;
+        let villages = 0;
+
+        if (!rows.length) {
+          $("reportRows").innerHTML = '<tr><td colspan="8">No records found.</td></tr>';
+        }
+
+        rows.forEach((row, index) => {
+          // Expected report row fields from the server:
+          // srNo, solId, branchName, district, block, campDate,
+          // participants, photoLink
+          participants += Number(row.participants || 0);
+          villages += Number(row.villageCount || 0);
+
+          const tr = document.createElement("tr");
+          [
+            row.srNo || index + 1,
+            row.solId || "",
+            row.branchName || "",
+            row.district || "",
+            row.block || "",
+            row.campDate || "",
+            row.participants || 0
+          ].forEach(value => {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.appendChild(td);
+          });
+
+          const photoTd = document.createElement("td");
+          if (row.photoLink) {
+            const link = document.createElement("a");
+            link.href = row.photoLink;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = "View Photos";
+            photoTd.appendChild(link);
+          } else {
+            photoTd.textContent = "—";
+          }
+          tr.appendChild(photoTd);
+          $("reportRows").appendChild(tr);
+        });
+
+        $("totalCamps").textContent = rows.length;
+        $("totalParticipants").textContent = participants;
+        $("totalVillages").textContent = villages;
+      })
+      .withFailureHandler(error => {
+        $("reportRows").innerHTML =
+          '<tr><td colspan="8">Unable to load reports: ' +
+          escapeHtml(error.message) + '</td></tr>';
+      })
+      .getReports();
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  window.addEventListener("load", initPortal);
+</script>
+
+</body>
+</html>
