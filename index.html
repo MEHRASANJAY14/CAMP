@@ -183,7 +183,63 @@
 <footer>Maintained and developed for MPGB Regional Office Jabalpur | Nukkad Green</footer>
 
 <script>
-  let BRANCHES = [];
+  // Static branch list: 53 branch records confirmed by user. No server call needed for SOL dropdown.
+  const STATIC_BRANCHES = [
+    { solId: '12010', branchName: 'Jabalpur', category: 'Metro', district: 'JABALPUR' },
+    { solId: '12020', branchName: 'Ranjhi(Jbp)', category: 'Rural', district: 'JABALPUR' },
+    { solId: '12030', branchName: 'Sehora', category: 'Semi Urban', district: 'JABALPUR' },
+    { solId: '12040', branchName: 'Khitola Bazar', category: 'Semi Urban', district: 'JABALPUR' },
+    { solId: '12050', branchName: 'Sahajpur', category: 'Rural', district: 'JABALPUR' },
+    { solId: '12060', branchName: 'Shahpura', category: 'Semi Urban', district: 'JABALPUR' },
+    { solId: '12070', branchName: 'Panagar', category: 'Semi Urban', district: 'JABALPUR' },
+    { solId: '12080', branchName: 'Lamkana', category: 'Rural', district: 'JABALPUR' },
+    { solId: '12090', branchName: 'Adhartal(Jbp)', category: 'Metro', district: 'JABALPUR' },
+    { solId: '12100', branchName: 'Patan', category: 'Semi Urban', district: 'JABALPUR' },
+    { solId: '12110', branchName: 'Majholi', category: 'Semi Urban', district: 'JABALPUR' },
+    { solId: '12120', branchName: 'Pisanhari Madhiya', category: 'Metro', district: 'JABALPUR' },
+    { solId: '12130', branchName: 'Ekta Chouk, Ukhariroad', category: 'Metro', district: 'JABALPUR' },
+    { solId: '12140', branchName: 'Karmeta Gram', category: 'Metro', district: 'JABALPUR' },
+    { solId: '12150', branchName: 'Bargi', category: 'Rural', district: 'JABALPUR' },
+    { solId: '12160', branchName: 'Gwarighat Road', category: 'Metro', district: 'JABALPUR' },
+    { solId: '12170', branchName: 'Bilhari', category: 'Metro', district: 'JABALPUR' },
+    { solId: '12180', branchName: 'Kuaa', category: 'Rural', district: 'KATNI' },
+    { solId: '12190', branchName: 'Keymore', category: 'Semi Urban', district: 'KATNI' },
+    { solId: '12200', branchName: 'Deora Kalan', category: 'Rural', district: 'KATNI' },
+    { solId: '12210', branchName: 'Vilayat Kala', category: 'Rural', district: 'KATNI' },
+    { solId: '12220', branchName: 'Dasharman', category: 'Rural', district: 'KATNI' },
+    { solId: '12230', branchName: 'Amgavan', category: 'Rural', district: 'KATNI' },
+    { solId: '12240', branchName: 'Katni', category: 'Urban', district: 'KATNI' },
+    { solId: '12250', branchName: 'Deori Tola', category: 'Rural', district: 'KATNI' },
+    { solId: '12260', branchName: 'Pan Umariya', category: 'Rural', district: 'KATNI' },
+    { solId: '12270', branchName: 'Badwara', category: 'Rural', district: 'KATNI' },
+    { solId: '12280', branchName: 'Vijay Raghavgarh', category: 'Rural', district: 'KATNI' },
+    { solId: '12290', branchName: 'Khirhani (Durga Chowk)', category: 'Urban', district: 'KATNI' },
+    { solId: '12300', branchName: 'Barahi', category: 'Semi Urban', district: 'KATNI' },
+    { solId: '12310', branchName: 'Bahoriband', category: 'Rural', district: 'KATNI' },
+    { solId: '12320', branchName: 'Narsinghpur', category: 'Semi Urban', district: 'NARSINGHPUR' },
+    { solId: '12330', branchName: 'Stn.Ganj.Narsinghpur', category: 'Semi Urban', district: 'NARSINGHPUR' },
+    { solId: '12340', branchName: 'Amgaon Bada', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12350', branchName: 'Kanwas', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12360', branchName: 'Panari', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12370', branchName: 'Bohani', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12380', branchName: 'Kareli', category: 'Semi Urban', district: 'NARSINGHPUR' },
+    { solId: '12390', branchName: 'Bagaspur', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12400', branchName: 'Sainkheda', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12410', branchName: 'Chichali (Jbp)', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12420', branchName: 'Barhata', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12430', branchName: 'Kamti Imalia', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12440', branchName: 'Singhpur(Jbp)', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12450', branchName: 'Gadarwara', category: 'Semi Urban', district: 'NARSINGHPUR' },
+    { solId: '12460', branchName: 'Deori Lolri', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12470', branchName: 'Narsinghpur.Basti', category: 'Semi Urban', district: 'NARSINGHPUR' },
+    { solId: '12480', branchName: 'Karakbel', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12490', branchName: 'Soorwari', category: 'Rural', district: 'NARSINGHPUR' },
+    { solId: '12500', branchName: 'Tendukheda', category: 'Semi Urban', district: 'NARSINGHPUR' },
+    { solId: '12510', branchName: 'Gotegaon', category: 'Semi Urban', district: 'NARSINGHPUR' },
+    { solId: '12520', branchName: 'Collectrate Nar', category: 'Semi Urban', district: 'NARSINGHPUR' },
+    { solId: '12530', branchName: 'Kareli Thakur Niranjan', category: 'Semi Urban', district: 'NARSINGHPUR' }
+  ];
+  let BRANCHES = STATIC_BRANCHES.slice();
   let LOCATIONS = [];
   let selectedPhotos = [];
   let editRowNumber = null;
@@ -209,63 +265,27 @@
     el.className = 'status ' + (ok ? 'ok' : 'err');
   }
 
+  // SOL dropdown is populated from the static list above. It does not depend on Apps Script.
   function loadBranches() {
     const select = document.getElementById('solId');
-    const status = document.getElementById('formStatus');
-    if (!select) {
-      console.error('SOL dropdown element #solId was not found in Index.html');
-      return;
-    }
-
-    select.disabled = true;
-    select.innerHTML = '<option value="">Connecting to Branch Master...</option>';
-    if (status) status.className = 'status';
-
-    google.script.run
-      .withSuccessHandler(function(res) {
-        console.log('getBranchData response:', res);
-        select.disabled = false;
-
-        if (!res || res.success !== true || !Array.isArray(res.branches)) {
-          select.innerHTML = '<option value="">Unable to load branches</option>';
-          const msg = (res && res.message) ? res.message : 'Invalid response from getBranchData().';
-          setStatus('formStatus', 'SOL loading error: ' + msg, false);
-          return;
-        }
-
-        BRANCHES = res.branches;
-        select.innerHTML = '';
-        const first = document.createElement('option');
-        first.value = '';
-        first.textContent = 'Select Branch (' + BRANCHES.length + ' available)';
-        select.appendChild(first);
-
-        BRANCHES.forEach(function(b) {
-          if (!b || !String(b.solId || '').trim()) return;
-          const opt = document.createElement('option');
-          opt.value = String(b.solId).trim();
-          opt.textContent = String(b.solId).trim() + ' - ' + String(b.branchName || '').trim();
-          opt.dataset.branchName = String(b.branchName || '').trim();
-          opt.dataset.category = String(b.category || '').trim();
-          opt.dataset.district = String(b.district || '').trim();
-          select.appendChild(opt);
-        });
-
-        if (select.options.length <= 1) {
-          select.innerHTML = '<option value="">No valid SOL records returned</option>';
-          setStatus('formStatus', 'Apps Script connected, but no valid SOL IDs were returned.', false);
-          return;
-        }
-
-        console.log('SOL dropdown populated:', select.options.length - 1, 'branches');
-      })
-      .withFailureHandler(function(err) {
-        console.error('getBranchData failed:', err);
-        select.disabled = false;
-        select.innerHTML = '<option value="">Branch loading failed - see error</option>';
-        setStatus('formStatus', 'SOL loading failed: ' + (err && err.message ? err.message : String(err)), false);
-      })
-      .getBranchData();
+    if (!select) { console.error('SOL dropdown #solId was not found.'); return; }
+    BRANCHES = STATIC_BRANCHES.slice();
+    select.disabled = false;
+    select.innerHTML = '';
+    const first = document.createElement('option');
+    first.value = '';
+    first.textContent = 'Select Branch (' + BRANCHES.length + ' available)';
+    select.appendChild(first);
+    BRANCHES.forEach(function(b) {
+      const opt = document.createElement('option');
+      opt.value = b.solId;
+      opt.textContent = b.solId + ' - ' + b.branchName;
+      opt.dataset.branchName = b.branchName;
+      opt.dataset.category = b.category;
+      opt.dataset.district = b.district;
+      select.appendChild(opt);
+    });
+    console.log('Static SOL list loaded:', BRANCHES.length);
   }
 
   function loadLocations() {
