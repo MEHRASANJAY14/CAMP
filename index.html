@@ -211,30 +211,59 @@
 
   function loadBranches() {
     const select = document.getElementById('solId');
-    select.innerHTML = '<option value="">Loading branches...</option>';
+    const status = document.getElementById('formStatus');
+    if (!select) {
+      console.error('SOL dropdown element #solId was not found in Index.html');
+      return;
+    }
+
+    select.disabled = true;
+    select.innerHTML = '<option value="">Connecting to Branch Master...</option>';
+    if (status) status.className = 'status';
+
     google.script.run
       .withSuccessHandler(function(res) {
-        if (!res || !res.success) {
+        console.log('getBranchData response:', res);
+        select.disabled = false;
+
+        if (!res || res.success !== true || !Array.isArray(res.branches)) {
           select.innerHTML = '<option value="">Unable to load branches</option>';
-          setStatus('formStatus', (res && res.message) || 'Server returned an invalid response for branch data.', false);
+          const msg = (res && res.message) ? res.message : 'Invalid response from getBranchData().';
+          setStatus('formStatus', 'SOL loading error: ' + msg, false);
           return;
         }
-        BRANCHES = res.branches || [];
-        select.innerHTML = '<option value="">Select Branch</option>';
+
+        BRANCHES = res.branches;
+        select.innerHTML = '';
+        const first = document.createElement('option');
+        first.value = '';
+        first.textContent = 'Select Branch (' + BRANCHES.length + ' available)';
+        select.appendChild(first);
+
         BRANCHES.forEach(function(b) {
+          if (!b || !String(b.solId || '').trim()) return;
           const opt = document.createElement('option');
-          opt.value = b.solId;
-          opt.textContent = b.solId + ' - ' + b.branchName;
+          opt.value = String(b.solId).trim();
+          opt.textContent = String(b.solId).trim() + ' - ' + String(b.branchName || '').trim();
+          opt.dataset.branchName = String(b.branchName || '').trim();
+          opt.dataset.category = String(b.category || '').trim();
+          opt.dataset.district = String(b.district || '').trim();
           select.appendChild(opt);
         });
-        if (!BRANCHES.length) {
-          select.innerHTML = '<option value="">No branches found in Branch Master</option>';
-          setStatus('formStatus', 'No branch rows found. Expected data in columns B:E starting row 4.', false);
+
+        if (select.options.length <= 1) {
+          select.innerHTML = '<option value="">No valid SOL records returned</option>';
+          setStatus('formStatus', 'Apps Script connected, but no valid SOL IDs were returned.', false);
+          return;
         }
+
+        console.log('SOL dropdown populated:', select.options.length - 1, 'branches');
       })
       .withFailureHandler(function(err) {
-        select.innerHTML = '<option value="">Branch loading failed</option>';
-        setStatus('formStatus', 'Branch loading error: ' + (err && err.message ? err.message : err), false);
+        console.error('getBranchData failed:', err);
+        select.disabled = false;
+        select.innerHTML = '<option value="">Branch loading failed - see error</option>';
+        setStatus('formStatus', 'SOL loading failed: ' + (err && err.message ? err.message : String(err)), false);
       })
       .getBranchData();
   }
