@@ -174,10 +174,12 @@ function loadLocations(){
    if(!res||!res.success){d.innerHTML='<option value="">District loading failed</option>';showStatus('formStatus',(res&&res.message)||'No location response received.',false);return;}
    LOCATIONS=res.locations||[];
    const districts=res.districts||[...new Set(LOCATIONS.map(x=>x.district).filter(Boolean))].sort();
+   console.log('District count:', res.districtCount, 'Location rows:', res.count, 'Header row:', res.headerRow);
    setOptions('district',districts,'Select District');
    setOptions('recordDistrict',districts,'All Districts');
    setOptions('exportDistrict',districts,'All Districts');
-   if(!districts.length){d.innerHTML='<option value="">No districts found</option>';showStatus('formStatus','No location rows found. Check DFS CAMP columns B:H and data from row 2.',false);}
+   if(!districts.length){d.innerHTML='<option value="">No districts found</option>';showStatus('formStatus','No district values found in DFS CAMP column B. Check that District is in column B and data is below its heading.',false);}
+   else { showStatus('formStatus','Location data loaded: '+districts.length+' districts and '+(res.count||0)+' location rows.',true); }
  }).withFailureHandler(err=>{d.innerHTML='<option value="">District loading error</option>';showStatus('formStatus','District loading error: '+err.message,false);}).getLocationData();
 }
 function setOptions(id,items,placeholder){
